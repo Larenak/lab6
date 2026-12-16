@@ -5,14 +5,8 @@ using System.Text;
 
 namespace Lab6;
 
-/// <summary>
-/// Показывает меню и запускает задачи лабораторной работы.
-/// </summary>
 internal static class Program
 {
-    /// <summary>
-    /// Запускает приложение и обрабатывает выбор пользователя.
-    /// </summary>
     public static void Main()
     {
         if (OperatingSystem.IsWindows()
@@ -122,7 +116,6 @@ internal static class Program
         }
     }
 
-    /// <summary>Выводит список задач и команды выхода.</summary>
     private static void ShowMenu()
     {
         Console.WriteLine("""
@@ -144,9 +137,6 @@ internal static class Program
             """);
     }
 
-    /// <summary>
-    /// Создаёт и вызывает три делегата калькулятора.
-    /// </summary>
     private static void RunDelegates()
     {
         Console.WriteLine("Калькулятор: базовый делегат");
@@ -163,13 +153,6 @@ internal static class Program
             left, right, '*', multiply(left, right));
     }
 
-    /// <summary>
-    /// Выводит пример вычисления с результатом.
-    /// </summary>
-    /// <param name="left">Первое число.</param>
-    /// <param name="right">Второе число.</param>
-    /// <param name="sign">Знак операции.</param>
-    /// <param name="result">Результат вычисления.</param>
     private static void PrintCalculation(
         int left, int right, char sign, int result)
     {
@@ -177,9 +160,6 @@ internal static class Program
         Console.WriteLine($"{left} {sign} {second} = {result}");
     }
 
-    /// <summary>
-    /// Проверяет, является ли введённая строка палиндромом.
-    /// </summary>
     private static void RunPalindrome()
     {
         Console.WriteLine("Проверка палиндрома");
@@ -196,10 +176,6 @@ internal static class Program
         }
     }
 
-    /// <summary>
-    /// Считывает список чисел и выводит сумму его чётных
-    /// элементов.
-    /// </summary>
     private static void RunEvenSum()
     {
         Console.WriteLine("Сумма чётных чисел списка");
@@ -216,9 +192,6 @@ internal static class Program
         Console.WriteLine($"Сумма чётных чисел: {sum}");
     }
 
-    /// <summary>
-    /// Создаёт книгу и выводит данные из анонимного объекта.
-    /// </summary>
     private static void RunBook()
     {
         Console.WriteLine("Анонимный объект из книги");
@@ -232,10 +205,6 @@ internal static class Program
         Console.WriteLine($"Автор: {bookInfo.Author}");
     }
 
-    /// <summary>
-    /// Генерирует и выводит массив из пяти анонимных объектов с
-    /// координатами.
-    /// </summary>
     private static void RunCoordinates()
     {
         Console.WriteLine("Массив из пяти случайных точек");
@@ -267,9 +236,6 @@ internal static class Program
         }
     }
 
-    /// <summary>
-    /// Создаёт кота и просит его помяукать один и три раза.
-    /// </summary>
     private static void RunCat()
     {
         Console.WriteLine("Кот мяукает");
@@ -282,9 +248,6 @@ internal static class Program
         cat.Meow(3);
     }
 
-    /// <summary>
-    /// Вызывает мяуканье двух котов и игрушечного робота.
-    /// </summary>
     private static void RunMeowingGroup()
     {
         Console.WriteLine("Группа мяукающих объектов");
@@ -298,10 +261,6 @@ internal static class Program
         MakeAllMeow(group);
     }
 
-    /// <summary>
-    /// Передаёт кота через счётчик и выводит число мяуканий
-    /// кота.
-    /// </summary>
     private static void RunMeowCounter()
     {
         Console.WriteLine("Подсчёт мяуканий кота");
@@ -319,11 +278,6 @@ internal static class Program
             $"Кот {cat.Name} мяукал {counter.Count} раз.");
     }
 
-    /// <summary>
-    /// Вызывает мяуканье у каждого объекта из переданного
-    /// набора.
-    /// </summary>
-    /// <param name="group">Набор мяукающих объектов.</param>
     private static void MakeAllMeow(IMeowable[] group)
     {
         var index = 0;
@@ -334,10 +288,6 @@ internal static class Program
         }
     }
 
-    /// <summary>
-    /// Показывает восемь перегрузок операторов и вычисляет
-    /// выражение с тремя дробями.
-    /// </summary>
     private static void RunFractionOperations()
     {
         Console.WriteLine("Арифметика дробей");
@@ -370,9 +320,6 @@ internal static class Program
             + $"= {result}");
     }
 
-    /// <summary>
-    /// Читает две дроби и сравнивает значения их полей.
-    /// </summary>
     private static void RunFractionComparison()
     {
         Console.WriteLine("Сравнение числителей и знаменателей");
@@ -391,10 +338,6 @@ internal static class Program
         }
     }
 
-    /// <summary>
-    /// Создаёт через ICloneable копию дроби и проверяет её
-    /// отдельно от оригинала.
-    /// </summary>
     private static void RunFractionClone()
     {
         Console.WriteLine("Клонирование дроби");
@@ -412,10 +355,6 @@ internal static class Program
             $"После изменения копии: {original} и {copy}.");
     }
 
-    /// <summary>
-    /// Показывает чтение вещественного значения до и после
-    /// изменения дроби.
-    /// </summary>
     private static void RunFractionCache()
     {
         Console.WriteLine("Вещественное значение и кэш дроби");
@@ -440,16 +379,6 @@ internal static class Program
             $"Повторное чтение из кэша: {editable.GetValue()}");
     }
 
-    /// <summary>
-    /// Читает числитель и знаменатель и создаёт дробь.
-    /// </summary>
-    /// <param name="label">
-    /// Название дроби для пользователя.
-    /// </param>
-    /// <param name="allowZero">
-    /// Разрешён ли нулевой числитель.
-    /// </param>
-    /// <returns>Дробь из введённых значений.</returns>
     private static Fraction ReadFraction(
         string label, bool allowZero = true)
     {
